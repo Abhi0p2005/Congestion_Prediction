@@ -101,6 +101,10 @@ PyTorch (ML side). Full table in `testbed/README.md`.
 One emulated cell (ZMQ, no real radio) on an 8-vCPU VM; multi-UE runs are slowed down 3x and have no uplink data
 (srsUE crash under UL load, known issue 1); single-run results can vary between sessions (known issue 14).
 
+## License
+
+Code: [MIT](LICENSE). Testbed dataset: CC BY 4.0 (in its own repository). TRACTOR and srsRAN keep their own licenses.
+
 ## References
 
 - [srsRAN Project](https://github.com/srsran/srsRAN_Project), [srsRAN 4G](https://github.com/srsran/srsRAN_4G)
