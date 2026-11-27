@@ -3,7 +3,7 @@
 Everything here ran on one Ubuntu VM. **This folder mirrors the working directory `~/Desktop/oran-work/` of user `oran`**:
 copy its contents there (or adapt the paths at the top of the scripts; 32 files contain `/home/oran/...`). srsRAN is
 expected in `~/srsRAN_Project/` and `~/srsRAN_4G/`, the near-RT RIC in `~/oran-sc-ric/`. Result folders are written
-next to the scripts; the measured data is in the separate dataset repository (see the top-level README).
+next to the scripts; the measured data is in `data/` at the top of this repository.
 
 ## Versions used
 

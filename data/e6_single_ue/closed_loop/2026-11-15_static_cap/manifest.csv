@@ -1,0 +1,7 @@
+run,seed,control,static_mbps,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv
+cl_s1_static14,1,static,14,24,1794764564.709720228,1794764934.603559196,cl_s1_static14_send.csv,cl_s1_static14_recv.csv
+cl_s1_static16,1,static,16,24,1794764951.623136146,1794765321.457003294,cl_s1_static16_send.csv,cl_s1_static16_recv.csv
+cl_s1_static18,1,static,18,24,1794765338.468702436,1794765708.259212991,cl_s1_static18_send.csv,cl_s1_static18_recv.csv
+cl_s2_static14,2,static,14,24,1794765725.269580189,1794766124.806090413,cl_s2_static14_send.csv,cl_s2_static14_recv.csv
+cl_s2_static16,2,static,16,24,1794766141.817406172,1794766541.354233406,cl_s2_static16_send.csv,cl_s2_static16_recv.csv
+cl_s2_static18,2,static,18,24,1794766558.363681018,1794766957.900428278,cl_s2_static18_send.csv,cl_s2_static18_recv.csv

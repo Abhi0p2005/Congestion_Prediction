@@ -1,0 +1,28 @@
+{
+ "run": "e7_20261124_224600_s6_v3",
+ "offset_s": -1.0658141036401503e-14,
+ "offset_corr": 0.9987897317642106,
+ "period_s": 0.7499809265136719,
+ "sd": 3.0,
+ "mapping": {
+  "0x4601": {
+   "ue": 1,
+   "corr": 0.999,
+   "bytes_gnb_over_ue": 1.034,
+   "reports": 819
+  },
+  "0x4602": {
+   "ue": 2,
+   "corr": 0.999,
+   "bytes_gnb_over_ue": 1.034,
+   "reports": 819
+  },
+  "0x4603": {
+   "ue": 3,
+   "corr": 0.998,
+   "bytes_gnb_over_ue": 1.033,
+   "reports": 819
+  }
+ },
+ "unmapped": []
+}

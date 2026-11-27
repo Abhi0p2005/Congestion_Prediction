@@ -1,0 +1,7 @@
+run,seed,controller,status,t_start_unix,t_end_unix,gnb_pid,restarts_before,cap_pct,hold_reports,model,threshold,order_pos
+e2_s1_none,1,none,ok,1795717543.585645872,1795718167.608094242,432015,1,20,12,e2_victim_model,5pct,1
+e2_s1_static,1,static,ok,1795718232.333486471,1795718855.420572028,432015,0,20,12,e2_victim_model,5pct,2
+e2_s1_reactive,1,reactive,ok,1795718920.984614955,1795719545.952895689,432015,0,20,12,e2_victim_model,5pct,3
+e2_s2_static,2,static,ok,1795719609.566060015,1795720221.757839701,432015,0,20,12,e2_victim_model,5pct,1
+e2_s2_reactive,2,reactive,ok,1795720266.792520338,1795720879.519273085,432015,0,20,12,e2_victim_model,5pct,2
+e2_s2_none,2,none,ok,1795720924.115083985,1795721536.159201603,432015,0,20,12,e2_victim_model,5pct,3

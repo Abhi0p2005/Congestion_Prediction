@@ -1,0 +1,3 @@
+run,seed,control,static_mbps,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv,cross_csv,cross_recv_csv
+cl_s1_hybrid,1,hybrid,,24,1795618308.937955779,1795618678.707856429,cl_s1_hybrid_send.csv,cl_s1_hybrid_recv.csv,cl_s1_hybrid_cross.csv,cl_s1_hybrid_crossrecv.csv
+cl_s2_hybrid,2,hybrid,,24,1795618695.743741831,1795619095.275035541,cl_s2_hybrid_send.csv,cl_s2_hybrid_recv.csv,cl_s2_hybrid_cross.csv,cl_s2_hybrid_crossrecv.csv

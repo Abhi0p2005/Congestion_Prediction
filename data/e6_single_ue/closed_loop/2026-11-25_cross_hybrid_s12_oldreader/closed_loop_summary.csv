@@ -1,0 +1,2 @@
+controller,runs,minutes,stall_time_pct,p95_delay_ms,median_delay_ms,loss_pct,goodput_mbps,demand_served_pct,starved_vs_demand_pct,backoffs,mean_rate_factor
+hybrid,2,12.320833333333333,0.439634764964491,29.48999999999999,9.14,0.0,13.387380182617518,45.74791318896014,45.35001690902942,170,0.5910858978694623

@@ -5,12 +5,9 @@ venv/
 .venv*/
 .pylib*/
 
-# Logs and large data (the measured data lives in Congestion_Prediction_Dataset)
+# Raw logs and captures (the measured data is in data/, logs gzipped)
 *.log
 *.pcap
-*.csv.gz
-runs/
-runs_*/
 
 # Editor / OS
 *.swp

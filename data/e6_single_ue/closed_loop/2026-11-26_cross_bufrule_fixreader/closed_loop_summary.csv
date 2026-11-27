@@ -1,0 +1,2 @@
+controller,runs,minutes,stall_time_pct,p95_delay_ms,median_delay_ms,loss_pct,goodput_mbps,demand_served_pct,starved_vs_demand_pct,backoffs,mean_rate_factor
+bufrule,6,39.03333333333333,4.568744662681469,193.97949999999955,9.25,0.0,16.347291545687447,57.04471579586057,29.24850555081127,353,0.7141735695986337

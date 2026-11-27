@@ -1,0 +1,5 @@
+run,seed,control,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv
+cl_s1_bufrule,1,bufrule,24,1795699708.760916179,1795700078.526574872,cl_s1_bufrule_send.csv,cl_s1_bufrule_recv.csv
+cl_s2_bufrule,2,bufrule,24,1795700095.538084506,1795700495.063007791,cl_s2_bufrule_send.csv,cl_s2_bufrule_recv.csv
+cl_s3_bufrule,3,bufrule,24,1795700512.074461568,1795700920.902814460,cl_s3_bufrule_send.csv,cl_s3_bufrule_recv.csv
+cl_s4_bufrule,4,bufrule,24,1795700937.942130709,1795701374.074206719,cl_s4_bufrule_send.csv,cl_s4_bufrule_recv.csv

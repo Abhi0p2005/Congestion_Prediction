@@ -1,0 +1,5 @@
+run,seed,control,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv
+cl_s1_none,1,none,24,1795713154.208171777,1795713524.005601424,cl_s1_none_send.csv,cl_s1_none_recv.csv
+cl_s1_reactive,1,reactive,24,1795713541.020213081,1795713910.790818710,cl_s1_reactive_send.csv,cl_s1_reactive_recv.csv
+cl_s2_reactive,2,reactive,24,1795713927.835796105,1795714327.373535204,cl_s2_reactive_send.csv,cl_s2_reactive_recv.csv
+cl_s2_none,2,none,24,1795714344.391003469,1795714743.916873739,cl_s2_none_send.csv,cl_s2_none_recv.csv

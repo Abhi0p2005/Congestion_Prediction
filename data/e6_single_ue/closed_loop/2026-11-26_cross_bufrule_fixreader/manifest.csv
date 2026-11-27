@@ -1,0 +1,7 @@
+run,seed,control,static_mbps,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv,cross_csv,cross_recv_csv
+cl_s1_bufrule,1,bufrule,,24,1795701424.705887084,1795701794.470513841,cl_s1_bufrule_send.csv,cl_s1_bufrule_recv.csv,cl_s1_bufrule_cross.csv,cl_s1_bufrule_crossrecv.csv
+cl_s2_bufrule,2,bufrule,,24,1795701811.482813545,1795702211.018339627,cl_s2_bufrule_send.csv,cl_s2_bufrule_recv.csv,cl_s2_bufrule_cross.csv,cl_s2_bufrule_crossrecv.csv
+cl_s3_bufrule,3,bufrule,,24,1795702228.030053286,1795702636.846995483,cl_s3_bufrule_send.csv,cl_s3_bufrule_recv.csv,cl_s3_bufrule_cross.csv,cl_s3_bufrule_crossrecv.csv
+cl_s4_bufrule,4,bufrule,,24,1795702653.859537219,1795703089.985890473,cl_s4_bufrule_send.csv,cl_s4_bufrule_recv.csv,cl_s4_bufrule_cross.csv,cl_s4_bufrule_crossrecv.csv
+cl_s5_bufrule,5,bufrule,,24,1795703106.999111092,1795703500.259078504,cl_s5_bufrule_send.csv,cl_s5_bufrule_recv.csv,cl_s5_bufrule_cross.csv,cl_s5_bufrule_crossrecv.csv
+cl_s6_bufrule,6,bufrule,,24,1795703517.269607770,1795703942.151808444,cl_s6_bufrule_send.csv,cl_s6_bufrule_recv.csv,cl_s6_bufrule_cross.csv,cl_s6_bufrule_crossrecv.csv

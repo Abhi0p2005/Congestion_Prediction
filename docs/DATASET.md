@@ -2,7 +2,7 @@
 
 | Data | Where | Notes |
 |---|---|---|
-| Testbed measurements (181 runs: E6, E7, E2-RC) | [Congestion_Prediction_Dataset](https://github.com/Abhi0p2005/Congestion_Prediction_Dataset) | per-250-ms traffic counters, gNB KPM logs, live predictor outputs, controller actions; CC BY 4.0; datasheet in its README |
+| Testbed measurements (181 runs: E6, E7, E2-RC) | [`data/`](../data/README.md) in this repository | per-250-ms traffic counters, gNB KPM logs, live predictor outputs, controller actions; CC BY 4.0; datasheet in its README |
 | TRACTOR real O-RAN telemetry | [genesys-neu/TRACTOR](https://github.com/genesys-neu/TRACTOR) | third-party; not re-hosted here; download from its authors under its own license |
 | Simulation (OMNeT++/Simu5G) and processed TRACTOR tables | dataset team | inputs to `ml/` (see `ml/README.md` for the expected format) |
 | Result tables | `results/tables/` in this repository | CSV/JSON behind the reports |

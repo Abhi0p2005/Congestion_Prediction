@@ -1,0 +1,90 @@
+e7_20261124_215048_s1_v1: 837.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 830 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 830 reports
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 830 reports
+  UE1 (victim): 830 bins, 0 gaps, ratio<0.5 in 0.0% of bins, median ratio 0.52
+  UE2 (aggressor): 830 bins, 0 gaps, ratio<0.5 in 44.3% of bins, median ratio 0.73
+  UE3 (aggressor): 827 bins, 0 gaps, ratio<0.5 in 46.7% of bins, median ratio 0.61
+  -> e7_e7_20261124_215048_s1_v1.csv
+e7_20261124_220200_s2_v2: 837 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 822 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 822 reports
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 822 reports
+  UE1 (aggressor): 787 bins, 1 gaps, ratio<0.5 in 47.8% of bins, median ratio 0.59
+  UE2 (victim): 818 bins, 0 gaps, ratio<0.5 in 93.6% of bins, median ratio 0.38
+  UE3 (aggressor): 822 bins, 0 gaps, ratio<0.5 in 46.2% of bins, median ratio 0.67
+  -> e7_e7_20261124_220200_s2_v2.csv
+e7_20261124_221254_s3_v3: 837.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 813 reports
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 813 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 813 reports
+  UE1 (aggressor): 782 bins, 1 gaps, ratio<0.5 in 44.1% of bins, median ratio 0.67
+  UE2 (aggressor): 811 bins, 0 gaps, ratio<0.5 in 50.8% of bins, median ratio 0.48
+  UE3 (victim): 813 bins, 0 gaps, ratio<0.5 in 74.5% of bins, median ratio 0.50
+  -> e7_e7_20261124_221254_s3_v3.csv
+e7_20261124_222346_s4_v1: 837.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 811 reports
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 811 reports
+  RNTI 0x4602 -> UE2: corr 0.99, gNB/UE bytes 1.03, 811 reports
+  UE1 (victim): 807 bins, 0 gaps, ratio<0.5 in 77.9% of bins, median ratio 0.50
+  UE2 (aggressor): 811 bins, 0 gaps, ratio<0.5 in 48.5% of bins, median ratio 0.54
+  UE3 (aggressor): 811 bins, 0 gaps, ratio<0.5 in 42.2% of bins, median ratio 0.96
+  -> e7_e7_20261124_222346_s4_v1.csv
+e7_20261124_223437_s5_v2: 878.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 856 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 856 reports
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 856 reports
+  UE1 (aggressor): 856 bins, 0 gaps, ratio<0.5 in 50.4% of bins, median ratio 0.48
+  UE2 (victim): 852 bins, 0 gaps, ratio<0.5 in 93.2% of bins, median ratio 0.42
+  UE3 (aggressor): 856 bins, 0 gaps, ratio<0.5 in 46.0% of bins, median ratio 0.65
+  -> e7_e7_20261124_223437_s5_v2.csv
+e7_20261124_224600_s6_v3: 836.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 819 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 819 reports
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 819 reports
+  UE1 (aggressor): 819 bins, 0 gaps, ratio<0.5 in 42.6% of bins, median ratio 0.71
+  UE2 (aggressor): 819 bins, 0 gaps, ratio<0.5 in 41.4% of bins, median ratio 0.93
+  UE3 (victim): 816 bins, 0 gaps, ratio<0.5 in 87.9% of bins, median ratio 0.40
+  -> e7_e7_20261124_224600_s6_v3.csv
+e7_20261124_225651_s7_v1: 837 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 814 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 814 reports
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 814 reports
+  UE1 (victim): 812 bins, 0 gaps, ratio<0.5 in 87.1% of bins, median ratio 0.48
+  UE2 (aggressor): 814 bins, 0 gaps, ratio<0.5 in 43.5% of bins, median ratio 0.75
+  UE3 (aggressor): 810 bins, 0 gaps, ratio<0.5 in 42.7% of bins, median ratio 0.73
+  -> e7_e7_20261124_225651_s7_v1.csv
+e7_20261124_230745_s8_v2: 837.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 816 reports
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 816 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 816 reports
+  UE1 (aggressor): 813 bins, 0 gaps, ratio<0.5 in 48.5% of bins, median ratio 0.55
+  UE2 (victim): 816 bins, 0 gaps, ratio<0.5 in 54.0% of bins, median ratio 0.50
+  UE3 (aggressor): 816 bins, 0 gaps, ratio<0.5 in 45.8% of bins, median ratio 0.67
+  -> e7_e7_20261124_230745_s8_v2.csv
+e7_20261124_231836_s9_v3: 837 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 819 reports
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 819 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 819 reports
+  UE1 (aggressor): 815 bins, 0 gaps, ratio<0.5 in 48.7% of bins, median ratio 0.53
+  UE2 (aggressor): 819 bins, 0 gaps, ratio<0.5 in 41.0% of bins, median ratio 0.95
+  UE3 (victim): 819 bins, 0 gaps, ratio<0.5 in 92.3% of bins, median ratio 0.45
+  -> e7_e7_20261124_231836_s9_v3.csv
+e7_20261124_232927_s10_v1: 836.0 report slots, period 0.750 s wall (3.00x real time; SD=3), RNTIs ['0x4601', '0x4602', '0x4603']
+  time offset -0.00 s; mean best per-RNTI corr = 1.00
+  RNTI 0x4603 -> UE3: corr 1.00, gNB/UE bytes 1.03, 808 reports
+  RNTI 0x4602 -> UE2: corr 1.00, gNB/UE bytes 1.03, 808 reports
+  RNTI 0x4601 -> UE1: corr 1.00, gNB/UE bytes 1.03, 808 reports
+  UE1 (victim): 808 bins, 0 gaps, ratio<0.5 in 91.7% of bins, median ratio 0.43
+  UE2 (aggressor): 804 bins, 0 gaps, ratio<0.5 in 47.0% of bins, median ratio 0.63
+  UE3 (aggressor): 808 bins, 0 gaps, ratio<0.5 in 46.0% of bins, median ratio 0.65
+  -> e7_e7_20261124_232927_s10_v1.csv

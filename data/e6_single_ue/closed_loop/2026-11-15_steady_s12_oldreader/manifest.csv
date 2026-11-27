@@ -1,0 +1,9 @@
+run,seed,control,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv
+cl_s1_none,1,none,24,1794758212.701238772,1794758582.500290297,cl_s1_none_send.csv,cl_s1_none_recv.csv
+cl_s1_predictive,1,predictive,24,1794758599.530421174,1794758969.352364741,cl_s1_predictive_send.csv,cl_s1_predictive_recv.csv
+cl_s1_reactive,1,reactive,24,1794758986.368117869,1794759356.153469198,cl_s1_reactive_send.csv,cl_s1_reactive_recv.csv
+cl_s1_bufrule,1,bufrule,24,1794759373.184470890,1794759742.962201005,cl_s1_bufrule_send.csv,cl_s1_bufrule_recv.csv
+cl_s2_bufrule,2,bufrule,24,1794759759.981121731,1794760159.550437838,cl_s2_bufrule_send.csv,cl_s2_bufrule_recv.csv
+cl_s2_reactive,2,reactive,24,1794760176.564958898,1794760576.111807491,cl_s2_reactive_send.csv,cl_s2_reactive_recv.csv
+cl_s2_predictive,2,predictive,24,1794760593.132719231,1794760992.670204071,cl_s2_predictive_send.csv,cl_s2_predictive_recv.csv
+cl_s2_none,2,none,24,1794761009.688415876,1794761409.257287636,cl_s2_none_send.csv,cl_s2_none_recv.csv

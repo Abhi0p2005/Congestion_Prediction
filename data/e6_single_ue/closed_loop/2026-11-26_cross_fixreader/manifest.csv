@@ -1,0 +1,13 @@
+run,seed,control,static_mbps,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv,cross_csv,cross_recv_csv
+cl_s1_predictive,1,predictive,,24,1795687731.892066837,1795688101.675188900,cl_s1_predictive_send.csv,cl_s1_predictive_recv.csv,cl_s1_predictive_cross.csv,cl_s1_predictive_crossrecv.csv
+cl_s1_hybrid,1,hybrid,,24,1795688118.685896926,1795688488.473110977,cl_s1_hybrid_send.csv,cl_s1_hybrid_recv.csv,cl_s1_hybrid_cross.csv,cl_s1_hybrid_crossrecv.csv
+cl_s2_hybrid,2,hybrid,,24,1795688505.513268127,1795688905.054147248,cl_s2_hybrid_send.csv,cl_s2_hybrid_recv.csv,cl_s2_hybrid_cross.csv,cl_s2_hybrid_crossrecv.csv
+cl_s2_predictive,2,predictive,,24,1795688922.063744761,1795689321.602663475,cl_s2_predictive_send.csv,cl_s2_predictive_recv.csv,cl_s2_predictive_cross.csv,cl_s2_predictive_crossrecv.csv
+cl_s3_predictive,3,predictive,,24,1795689338.611399906,1795689747.421765901,cl_s3_predictive_send.csv,cl_s3_predictive_recv.csv,cl_s3_predictive_cross.csv,cl_s3_predictive_crossrecv.csv
+cl_s3_hybrid,3,hybrid,,24,1795689764.430845983,1795690173.250388566,cl_s3_hybrid_send.csv,cl_s3_hybrid_recv.csv,cl_s3_hybrid_cross.csv,cl_s3_hybrid_crossrecv.csv
+cl_s4_hybrid,4,hybrid,,24,1795690190.265481893,1795690626.404198895,cl_s4_hybrid_send.csv,cl_s4_hybrid_recv.csv,cl_s4_hybrid_cross.csv,cl_s4_hybrid_crossrecv.csv
+cl_s4_predictive,4,predictive,,24,1795690643.412767706,1795691079.539085631,cl_s4_predictive_send.csv,cl_s4_predictive_recv.csv,cl_s4_predictive_cross.csv,cl_s4_predictive_crossrecv.csv
+cl_s5_predictive,5,predictive,,24,1795691096.547080457,1795691489.799196472,cl_s5_predictive_send.csv,cl_s5_predictive_recv.csv,cl_s5_predictive_cross.csv,cl_s5_predictive_crossrecv.csv
+cl_s5_hybrid,5,hybrid,,24,1795691506.809419688,1795691900.079020334,cl_s5_hybrid_send.csv,cl_s5_hybrid_recv.csv,cl_s5_hybrid_cross.csv,cl_s5_hybrid_crossrecv.csv
+cl_s6_hybrid,6,hybrid,,24,1795691917.094529634,1795692341.986096196,cl_s6_hybrid_send.csv,cl_s6_hybrid_recv.csv,cl_s6_hybrid_cross.csv,cl_s6_hybrid_crossrecv.csv
+cl_s6_predictive,6,predictive,,24,1795692358.996454075,1795692783.891726434,cl_s6_predictive_send.csv,cl_s6_predictive_recv.csv,cl_s6_predictive_cross.csv,cl_s6_predictive_crossrecv.csv

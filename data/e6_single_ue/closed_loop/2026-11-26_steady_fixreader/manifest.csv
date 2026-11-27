@@ -1,0 +1,9 @@
+run,seed,control,cap_mbps,t_start_unix,t_end_unix,send_csv,recv_csv
+cl_s1_predictive,1,predictive,24,1795684334.179313158,1795684703.957940955,cl_s1_predictive_send.csv,cl_s1_predictive_recv.csv
+cl_s1_hybrid,1,hybrid,24,1795684720.967939121,1795685090.735312293,cl_s1_hybrid_send.csv,cl_s1_hybrid_recv.csv
+cl_s2_hybrid,2,hybrid,24,1795685107.766047462,1795685507.321924576,cl_s2_hybrid_send.csv,cl_s2_hybrid_recv.csv
+cl_s2_predictive,2,predictive,24,1795685524.346534995,1795685923.890082505,cl_s2_predictive_send.csv,cl_s2_predictive_recv.csv
+cl_s3_predictive,3,predictive,24,1795685940.911007159,1795686349.772135846,cl_s3_predictive_send.csv,cl_s3_predictive_recv.csv
+cl_s3_hybrid,3,hybrid,24,1795686366.782293396,1795686775.601659833,cl_s3_hybrid_send.csv,cl_s3_hybrid_recv.csv
+cl_s4_hybrid,4,hybrid,24,1795686792.627442935,1795687228.758522940,cl_s4_hybrid_send.csv,cl_s4_hybrid_recv.csv
+cl_s4_predictive,4,predictive,24,1795687245.768683219,1795687681.897728564,cl_s4_predictive_send.csv,cl_s4_predictive_recv.csv

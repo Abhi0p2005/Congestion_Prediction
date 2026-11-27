@@ -1,0 +1,11 @@
+run,seed,controller,status,t_start_unix,t_end_unix,gnb_pid,restarts_before,cap_pct,hold_reports,model,threshold,order_pos
+e2_s1_predictive,1,predictive,ok,1795693040.237546714,1795693664.378450089,208119,1,20,12,e2_victim_model,5pct,1
+e2_s1_hybrid,1,hybrid,ok,1795693728.552151497,1795694353.070118832,208119,0,20,12,e2_victim_model,5pct,2
+e2_s2_hybrid,2,hybrid,ok,1795694416.869476871,1795695029.082399874,208119,0,20,12,e2_victim_model,5pct,1
+e2_s2_predictive,2,predictive,ok,1795695073.904417894,1795695686.131477514,208119,0,20,12,e2_victim_model,5pct,2
+e2_s3_predictive,3,predictive,ok,1795695730.903337480,1795696334.748259424,208119,0,20,12,e2_victim_model,5pct,1
+e2_s3_hybrid,3,hybrid,ok,1795696387.951792602,1795696991.855542114,208119,0,20,12,e2_victim_model,5pct,2
+e2_s4_hybrid,4,hybrid,ok,1795697045.020081275,1795697661.328388911,208119,0,20,12,e2_victim_model,5pct,1
+e2_s4_predictive,4,predictive,ok,1795697702.200301779,1795698320.359018543,208119,0,20,12,e2_victim_model,5pct,2
+e2_s5_predictive,5,predictive,ok,1795698359.849647250,1795698976.409322455,208119,0,20,12,e2_victim_model,5pct,1
+e2_s5_hybrid,5,hybrid,ok,1795699016.993842069,1795699633.148748140,208119,0,20,12,e2_victim_model,5pct,2

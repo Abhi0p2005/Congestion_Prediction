@@ -25,13 +25,14 @@ results/       final reports and tables
   CONF_RESULTS.md        single-UE closed loop + TCP context (predictor rows superseded by FIXREADER_RESULTS.md)
   E2_RESULTS.md          RAN-side control over E2 (predictor rows superseded by FIXREADER_RESULTS.md)
   tables/                CSV/JSON tables behind the reports; figures/ demo dashboard screenshots
+data/          testbed dataset: E6 single UE, E7 multi UE, E2-RC runs (datasheet: data/README.md)
 docs/
   EXPERIMENTS.md         every experiment, its design and the number of runs
   DATASET.md             where the data is and what it contains
   DECISION_LOG.md        every decision taken during the experiments, with time and reason
 ```
 
-The measured testbed data lives in a separate repository, **Congestion_Prediction_Dataset** (see [docs/DATASET.md](docs/DATASET.md)).
+The measured testbed data (181 runs, 150 MB, CC BY 4.0) is in [`data/`](data/README.md), with a datasheet describing every file and column.
 
 ## Experiments
 
@@ -103,7 +104,7 @@ One emulated cell (ZMQ, no real radio) on an 8-vCPU VM; multi-UE runs are slowed
 
 ## License
 
-Code: [MIT](LICENSE). Testbed dataset: CC BY 4.0 (in its own repository). TRACTOR and srsRAN keep their own licenses.
+Code: [MIT](LICENSE). Testbed dataset in `data/`: [CC BY 4.0](data/LICENSE). TRACTOR and srsRAN keep their own licenses.
 
 ## References
 
