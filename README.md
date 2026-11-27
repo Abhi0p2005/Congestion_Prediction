@@ -1,293 +1,109 @@
-# O-RAN Congestion Prediction: E6 Testbed Data Collection
+# Congestion Prediction for O-RAN
 
-**Project:** Sim-to-Reality Transfer Validation on Live O-RAN Hardware  
-**Institution:** COEP Technological University, Pune  
-**Date:** October 26, 2026  
-**Status:** **Day 3 Verified & Passed ✅** (Moving to Day 4)
+Predicting and preventing radio-access congestion from standard O-RAN KPMs: models trained on simulation and real
+O-RAN telemetry, tested and used for closed-loop control on a live srsRAN 5G testbed with a near-RT RIC.
 
----
+B.Tech project, COEP Technological University, Pune (2026).
 
-## 🎯 Project Overview
+| | |
+|---|---|
+| **Inputs** | 6 KPMs every 250 ms: cell load, DL CQI, UL SINR, DL rate, UL rate, UL error rate (+ gNB DL buffer in the multi-UE models) |
+| **Window** | last 10 reports (2.5 s) |
+| **Target** | onset of starvation (delivered/offered < 0.5) or of a stall (packet delay > 200 ms) **1 s ahead** |
+| **Data** | OMNeT++/Simu5G simulation, [TRACTOR](https://github.com/genesys-neu/TRACTOR) real O-RAN data, our srsRAN testbed (151 runs) |
+| **Control** | sender-side rate control (single UE) and RAN-side PRB caps through E2SM-RC from an xApp (3 UEs) |
 
-This project validates **simulation-to-reality transfer** for congestion prediction in O-RAN networks. The dataset team trains models on simulated data (E1-E5 experiments), and this testbed collects **E6 test data** on live hardware to prove the trained model works zero-shot on real equipment.
-
-### Two-Team Approach
-
-| Team | Responsibility |
-|------|----------------|
-| **Dataset Team** | Train models on OMNeT++/Simu5G simulation + TRACTOR real data |
-| **Testbed Team (This Repo)** | Collect E6 test data from live srsRAN O-RAN stack |
-
-**Critical:** E6 must be a **pure test set** (not used for training) to prove sim-to-reality transfer.
-
----
-
-## 📊 The Six Shared Measurements (Verified on Testbed)
-
-Both simulation and our testbed collect the same 6 inputs every **250ms** (verified working on our live srsRAN testbed on Oct 26, 2026):
-
-| # | Measurement | Source (Our Testbed) | Units | Verified Status |
-|---|-------------|---------------------|-------|-----------------|
-| 1 | **Cell Load** | PRB usage / 12,500 (`cell_util`) | 0-1 | ✅ Verified (`cell_util` 0.15 - 0.85) |
-| 2 | **DL CQI** | `cqi` from gNB | 0-15 | ✅ Verified (64-QAM table, values 0-15) |
-| 3 | **UL SINR** | `pusch_snr_db` | dB | ✅ Verified (~4.5 dB avg) |
-| 4 | **DL Speed** | `dl_brate` | Mbps | ✅ Verified (tracked iperf traffic) |
-| 5 | **UL Speed** | `ul_brate` | Mbps | ✅ Verified |
-| 6 | **UL Error Rate** | `ul_nof_nok / (ok+nok)` | % | ✅ Verified |
-
-**Prediction Target:** Onset of starvation 1 second ahead (4 intervals)
-
----
-
-## 🚀 Current Status & Verified Results (Day 3 Complete)
-
-### ✅ Completed & Tested (Day 3 Verified)
-- **250ms Metrics Reporting:** Verified via `/tmp/gnb.log` parsing (`metrics_summary.py`), arriving reliably every 250ms at near real-time speed (`time_x` ≈ 0.85–0.90).
-- **JSON Websocket Feed:** Verified on port 8001 (`ws_adapter.py`).
-- **Single-UE Capacity:** Measured single-UE capacity plateau at **~15–20 Mbps** with `cell_util` scaling correctly up to 0.85.
-- **CQI Table:** Confirmed `mcs_table: qam64` (matching TRACTOR).
-
----
-
-## 📁 Repository Structure
+## Repository layout
 
 ```
-.
-├── README.md                     # This file (Project overview)
-│
-├── oran-work/                    # Day 3 Implementation & Results
-│   ├── README.md                 # Detailed Day 3 guide
-│   ├── SETUP_COMPLETE.md         # Complete setup documentation
-│   ├── START_HERE.txt            # Visual quick start
-│   ├── gnb_single.yaml           # Corrected gNB config (250ms)
-│   ├── metrics_summary.py        # Parse gNB logs → 250ms reports
-│   ├── day3_setup_checklist.sh   # Verify prerequisites
-│   ├── day3_test_guide.sh        # Interactive Day 3 testing
-│   ├── day3_results_template.txt # Document findings
-│   └── day3_results.txt          # ⭐ VERIFIED DAY 3 RESULTS
-│
-├── phase2_corrected/             # Corrected Implementation Details
-│   ├── ANALYSIS_WRONG_CODE.md    # Why old approach was wrong
-│   ├── README_IMPLEMENTATION.md  # Implementation guide
-│   ├── configs/                  # Corrected configs (250ms, 3 UEs)
-│   └── scripts/                  # Corrected data collection scripts
-│
-└── docs/                         # Project Reference Guides
-    ├── PROJECT_OVERVIEW.md       # Original project details
-    ├── PHASE2_E6_GUIDE.md        # 6-step validation guide
-    ├── SETUP_GUIDE.md            # Days 1-2 infrastructure setup
-    ├── RUN_GUIDE.md              # Daily testbed startup
-    └── TRANSFER_GUIDE.md         # Project sharing guide
-
-
----
-
-## 🚀 Quick Start (For New Contributors)
-
-### Prerequisites
-- Ubuntu 22.04 VM (8GB RAM, 8 CPU cores)
-- srsRAN Project (release_25_10) installed
-- srsRAN 4G (release_23_11) installed
-- oran-sc-ric installed
-- Open5GS Docker installed
-
-### Start Day 3 Testing
-
-```bash
-# 1. Navigate to work directory
-cd oran-work/
-
-# 2. Read the guide
-cat START_HERE.txt
-
-# 3. Install dependencies
-sudo apt install -y moreutils python3-pip
-pip3 install websocket-client
-
-# 4. Verify prerequisites
-./day3_setup_checklist.sh
-
-# 5. Run Day 3 tests (2-3 hours)
-./day3_test_guide.sh
+ml/            Stage 2 ML: baselines, LSTM, TCN, calibration, ONNX export, Colab notebook (experiments E1-E5)
+testbed/       srsRAN testbed: configs, start scripts, live predictors (xApp-lite), traffic generator,
+               experiment and analysis scripts, ONNX model packages, demo  -> testbed/README.md
+results/       final reports and tables
+  FIXREADER_RESULTS.md   latest results: fixed-reader re-runs, same-session baseline control, direct differences
+  E7_RESULTS.md          multi-UE per-UE starvation prediction (models, baselines, PR-AUC)
+  CONF_RESULTS.md        single-UE closed loop + TCP context (predictor rows superseded by FIXREADER_RESULTS.md)
+  E2_RESULTS.md          RAN-side control over E2 (predictor rows superseded by FIXREADER_RESULTS.md)
+  tables/                CSV/JSON tables behind the reports; figures/ demo dashboard screenshots
+docs/
+  EXPERIMENTS.md         every experiment, its design and the number of runs
+  DATASET.md             where the data is and what it contains
+  DECISION_LOG.md        every decision taken during the experiments, with time and reason
 ```
 
----
+The measured testbed data lives in a separate repository, **Congestion_Prediction_Dataset** (see [docs/DATASET.md](docs/DATASET.md)).
 
-## 🔧 Key Technical Details
+## Experiments
 
-### Configuration Changes (Corrected)
+| ID | Train on | Test / run on | Question | Where |
+|---|---|---|---|---|
+| E1 | simulator | simulator (held out) | does the model work at all? | `ml/` |
+| E2 | simulator | TRACTOR real data | does it transfer to real data? | `ml/` |
+| E3 | simulator + 5/10/20 % real | TRACTOR real | how much real data helps? | `ml/` |
+| E4 | TRACTOR real | TRACTOR real | upper bound | `ml/` |
+| E5 | 4-6 users | 9-10 users | does it extrapolate to higher load? | `ml/` |
+| E6 | testbed, 1 UE | live closed loop | can a live predictor prevent stalls? | `testbed/e6_tools*` |
+| E7 | testbed, 3 UEs | leave-one-run-out | can per-UE starvation be predicted in a shared cell? | `testbed/multi_ue/e7` |
+| E2-RC | E7 model | live, 3 UEs + near-RT RIC | can an xApp protect a victim UE by capping others' PRBs? | `testbed/e2_kit` |
 
-**Before (Wrong):**
-- ❌ 1-second intervals
-- ❌ E2SM-KPM subscription
-- ❌ JSON as primary source
-- ❌ Manual labels
+Note: "E2" in `ml/` is the sim-to-TRACTOR transfer experiment; the RAN-control experiment over the E2 interface is
+called E2-RC here (its report file is `results/E2_RESULTS.md`).
 
-**After (Correct):**
-- ✅ 250ms intervals (`du_report_period: 250`)
-- ✅ gNB log metrics (`enable_log: true`)
-- ✅ Log as primary source (`/tmp/gnb.log`)
-- ✅ Calculated labels (delivered/offered < 0.5)
+## Main results
 
-### Data Collection Method
+**ML side (test PR-AUC, mean ± 95 % CI over 3 seeds, `ml/results/table_main.csv`):** gradient-boosted trees reach
+0.39 on held-out simulation (E1) but transfer poorly to TRACTOR real data (E2: 0.018; base rate 0.004); a simple load
+moving average (0.047) is the strongest E2 baseline. Training on real data (E4) gives 0.098 (GBT). LSTM and TCN do not
+beat GBT. See `ml/README.md`.
 
-1. **gNB config:** `gnb_single.yaml` with 250ms reporting
-2. **Data source:** Parse `/tmp/gnb.log` (not E2 subscription)
-3. **Parser:** `metrics_summary.py` converts logs → 250ms reports
-4. **Verification:** Check `time_x ≈ 1.0` (proves real-time)
-5. **Label calc:** `starved = (delivered_bytes / offered_bytes) < 0.5`
+**E7, multi-UE prediction (`results/E7_RESULTS.md`):** with the gNB DL buffer as a 7th input, a GBT predicts per-UE
+starvation onset with PR-AUC 0.62 [0.53, 0.72] (base rate 0.046), catching 86 % of onsets at 5 % false-alarm time;
+the 6 standard KPMs alone reach 0.15. For the victim UE (fair share, starved by aggressors) PR-AUC is 0.26 [0.14, 0.46].
 
----
+**E6, single-UE closed loop (`results/FIXREADER_RESULTS.md`, all controllers from the same session):**
 
-## 📋 Day 3 Validation Tests
+| | stall time, steady cell (seeds 1-4) | stall time, changing capacity (seeds 1-6) |
+|---|---|---|
+| none | 49.1 % | - |
+| reactive (after an observed stall) | 10.9 % | 13.0 % |
+| fixed limit static16 | - | 2.37 % |
+| buffer rule | 3.14 % | 4.57 % |
+| **predictive** (model alarm) | **0.02 %** | **0.46 %** |
+| **hybrid** (alarm or observed stall) | **0.00 %** | **0.31 %** |
 
-| Test | Purpose | Success Criteria |
-|------|---------|------------------|
-| **E1: 250ms Metrics** | Verify reporting interval | `wall_ms ≈ 250`, `time_x ≈ 1.0`, all 6 inputs visible |
-| **E2: JSON Feed** | Check websocket metrics | JSON on port 8001 works |
-| **E3: KPM 250ms** | Test E2 capability | Subscription works, check rate |
-| **E4: Single-UE Capacity** | Measure throughput | `cell_util → 0.9-1.0` at plateau |
-| **E5: CQI Table** | Confirm 64-QAM | Config shows `qam64`, CQI values 0-15 |
+Under changing capacity predictive stalls 1.9 points less than the best fixed limit (95 % CI [0.1, 4.3], lower in 4 of
+6 seeds) at 1.3 Mbit/s (about 9 %) less goodput, and 12.5 points less than reactive.
 
----
+**E2-RC, RAN-side control with 3 UEs:** victim starvation none 39.0 %, reactive 3.3 %, predictive 2.43 %, hybrid 0.45 %,
+static reservation 0 % (but aggressors capped 100 % of the time). Hybrid is significantly better than reactive (-3.1
+points [-4.0, -2.2]) and predictive; predictive vs reactive is not significant. The victim's p95 queueing delay stays
+about 8.9 s under every controller. PRB-cap latency: median 0.25 s radio time.
 
-## ⚠️ Critical Success Criteria
+Confidence intervals: 30-s block bootstrap, 2000 resamples. Baselines re-run in the same session as the final runs were
+stable (`results/FIXREADER_RESULTS.md`, "Same-session baseline control").
 
-### Must Pass ✓
-- `time_x ≈ 1.0` throughout (proves real-time speed)
-- All 6 measurements visible in output
-- Single-UE capacity measured successfully
-- `cell_util` reaches ~0.9-1.0 at saturation
-- No CPU core pinned at 100%
+## Getting started
 
-### Warning Signs 🚨
-- `time_x < 0.9` → CPU too slow (can't do 3 UEs)
-- `cell_util < 0.8` at max → CPU bottleneck (not radio)
-- Missing measurements → Config error
+- **ML:** `pip install -r ml/requirements.txt`, then follow `ml/README.md` (data: the dataset team's processed
+  simulation and TRACTOR files; TRACTOR itself from its [official repository](https://github.com/genesys-neu/TRACTOR)
+  under its own license).
+- **Testbed:** follow `testbed/README.md` (versions, setup on Ubuntu 22.04, reproduction commands, 14 known issues).
+- **Data:** see `docs/DATASET.md`.
 
----
+## Software
 
-## 📤 After Day 3: What to Send
+srsRAN Project gNB `d2f4b70dda`, srsRAN 4G srsUE `eea87b1d8`, Open5GS v2.7.0, O-RAN SC near-RT RIC (`oran-sc-ric`
+`621ade2`, i-release), ZMQ virtual radio, Python 3.10 with scikit-learn 1.5.2 / onnxruntime 1.23.2 (testbed) and
+PyTorch (ML side). Full table in `testbed/README.md`.
 
-**To Dataset Team:**
-1. `day3_results.txt` (completed template)
-2. Sample `metrics_summary.py` output (12-20 rows)
-3. Capacity test findings (throughput vs cell_util table)
-4. Peak CPU % and lowest `time_x` observed
-5. Any warnings or issues encountered
+## Limitations
 
-**⚠️ WAIT for approval before Day 4!**
+One emulated cell (ZMQ, no real radio) on an 8-vCPU VM; multi-UE runs are slowed down 3x and have no uplink data
+(srsUE crash under UL load, known issue 1); single-run results can vary between sessions (known issue 14).
 
----
+## References
 
-## 🔜 What's Next (Day 4)
-
-After Day 3 approval:
-- Install GNU Radio broker for multi-UE
-- Configure 3 UEs (different ports/IMSIs)
-- Measure cell capacity with 3 users
-- Create **real congestion** (overload scenarios)
-- Collect first raw test runs
-
-**Estimated time:** 3-4 hours
-
----
-
-## 🎓 Key Learnings & Context
-
-### Why 250ms Matters
-- Simulation uses 250ms bins
-- TRACTOR real data uses 250ms bins
-- Prediction window = 10 timesteps = 2.5 seconds
-- E6 must match to be valid test set
-
-### Why time_x Matters
-- Proves emulation runs at real speed
-- If `time_x < 1.0`, timing is wrong
-- Wrong timing → wrong labels → invalid data
-
-### Your Role
-- ❌ **Don't** train models (dataset team does)
-- ✅ **Do** collect E6 test data at 250ms
-- ✅ **Do** measure real radio congestion
-- ✅ **Do** provide zero-shot validation set
-
----
-
-## 📚 Documentation
-
-| File | Purpose |
-|------|---------|
-| `oran-work/START_HERE.txt` | Visual quick start guide |
-| `oran-work/README.md` | Detailed Day 3 reference |
-| `oran-work/SETUP_COMPLETE.md` | Complete setup guide |
-| `phase2_corrected/ANALYSIS_WRONG_CODE.md` | Why old code was wrong |
-| `5G/PHASE2_E6_GUIDE.md` | Original 6-step guide |
-| `5G/SETUP_GUIDE.md` | Days 1-2 infrastructure setup |
-| `5G/RUN_GUIDE.md` | Daily testbed startup |
-
----
-
-## 🆘 Troubleshooting
-
-**Problem:** Dependencies missing  
-**Fix:** `sudo apt install -y moreutils python3-pip && pip3 install websocket-client`
-
-**Problem:** UE won't attach  
-**Fix:** Wait 60 seconds after stopping gNB before restart
-
-**Problem:** No metrics in `/tmp/gnb.log`  
-**Fix:** Check gNB started with: `sudo ./gnb -c ~/oran-work/gnb_single.yaml`
-
-**Problem:** `time_x << 1.0`  
-**Fix:** CPU too slow → close apps, add VM cores, or report to team
-
----
-
-## 👥 Team
-
-**Testbed Team:** Responsible for live O-RAN setup and E6 data collection  
-**Dataset Team:** Responsible for model training and validation  
-**Supervisor:** Dr. Radhika Joshi  
-**Institution:** COEP Technological University, Pune
-
----
-
-## 📞 Quick Commands
-
-```bash
-# Verify setup
-cd ~/oran-work && ./day3_setup_checklist.sh
-
-# Run Day 3 tests
-./day3_test_guide.sh
-
-# Check metrics manually
-python3 ~/oran-work/metrics_summary.py /tmp/gnb.log 12
-
-# Manual capacity test
-iperf3 -s -p 5201 -D
-sudo ip netns exec ue1 iperf3 -c 10.53.1.1 -p 5201 -u -b 20M -R -t 30
-python3 ~/oran-work/metrics_summary.py /tmp/gnb.log 4
-```
-
----
-
-## 📄 License
-
-Academic research project - COEP Technological University
-
----
-
-## 🔗 References
-
-- [srsRAN Project](https://github.com/srsran/srsRAN_Project) - gNB implementation
-- [srsRAN 4G](https://github.com/srsran/srsRAN_4G) - UE implementation
-- [oran-sc-ric](https://github.com/srsran/oran-sc-ric) - Near-RT RIC
-- [TRACTOR Dataset](https://github.com/genesys-neu/TRACTOR) - Real O-RAN telemetry
-
----
-
-**Last Updated:** October 26, 2026  
-**Status:** ✅ Day 3 Ready - All files verified and tested  
-**Next:** Install dependencies and run `./day3_setup_checklist.sh`
+- [srsRAN Project](https://github.com/srsran/srsRAN_Project), [srsRAN 4G](https://github.com/srsran/srsRAN_4G)
+- [oran-sc-ric](https://github.com/srsran/oran-sc-ric) (near-RT RIC used with srsRAN)
+- [TRACTOR dataset](https://github.com/genesys-neu/TRACTOR)
+- [Open5GS](https://open5gs.org)

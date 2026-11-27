@@ -1,0 +1,72 @@
+{
+ "name": "e2_victim_model",
+ "chosen": "buf7",
+ "decision": "ctx16 victim PR-AUC 0.134 [0.083, 0.250]: CI lower bound <= load-average victim PR-AUC 0.091 -> buf7",
+ "input": {
+  "name": "kpm",
+  "shape": [
+   "batch",
+   10,
+   7
+  ],
+  "features_in_order": [
+   "cell_util",
+   "dl_cqi",
+   "ul_sinr",
+   "dl_mbps",
+   "ul_mbps",
+   "ul_error_pct",
+   "dl_buffer_bytes"
+  ],
+  "description": "6 standard KPMs + gNB DL buffer occupancy (from the gNB metrics; not a 3GPP KPM)",
+  "others": "mean and max over all OTHER UEs of the cell in the same report (NaN if none)"
+ },
+ "output": "p = probability that this UE's starvation (delivered/offered < 0.5, 2-report hysteresis) starts 4 reports (1 s radio) ahead",
+ "trained_on": "all E7 windows (10 runs x 3 UEs, each UE as self)",
+ "gbt": "HistGBT lr 0.05, 31 leaves, min leaf 20, 300 iter, seeds 0-2 averaged",
+ "loro_eval_victim": {
+  "pr_auc": 0.2559182462313933,
+  "ci95": [
+   0.1394642541039822,
+   0.45796411861115227
+  ],
+  "base_rate": 0.03448703634784766,
+  "at_threshold": {
+   "1pct": {
+    "victim_events_caught": 0.34523809523809523,
+    "false_alarm_time": 0.00989335731722986,
+    "mean_lead_s": 0.9137931034482759,
+    "events": 84
+   },
+   "5pct": {
+    "victim_events_caught": 0.5714285714285714,
+    "false_alarm_time": 0.0499807272260054,
+    "mean_lead_s": 1.1822916666666667,
+    "events": 84
+   },
+   "10pct": {
+    "victim_events_caught": 0.5714285714285714,
+    "false_alarm_time": 0.0999614544520108,
+    "mean_lead_s": 1.359375,
+    "events": 84
+   }
+  }
+ },
+ "alarm_thresholds_on_p": {
+  "1pct": 0.3218202043957697,
+  "5pct": 0.07567879212954064,
+  "10pct": 0.02751983204696544
+ },
+ "recommended_threshold": "5pct",
+ "threshold_source": "LORO predictions on VICTIM windows",
+ "onnx_vs_sklearn": {
+  "max_abs_diff": 0.02395074625042877,
+  "median_abs_diff": 1.5565406565444875e-08,
+  "share_diff_gt_1e3": 0.0012445550715619166,
+  "alarm_flips": {
+   "1pct": 0,
+   "5pct": 0,
+   "10pct": 1
+  }
+ }
+}

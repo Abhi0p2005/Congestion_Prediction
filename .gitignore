@@ -1,30 +1,18 @@
-# Ignore backup files
-backups/*.tar.gz
-backups/*.zip
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv*/
+.pylib*/
 
-# Ignore temporary files
+# Logs and large data (the measured data lives in Congestion_Prediction_Dataset)
 *.log
-*.tmp
+*.pcap
+*.csv.gz
+runs/
+runs_*/
+
+# Editor / OS
 *.swp
 *~
-
-# Ignore large data files
-*.pcap
-runs/
-
-# Ignore desktop notes / backups / unneeded folders
-DAY3_READY.txt
-vm_export/
-vm_shared/
-backups/
-
-# Ignore old 5G folder (relevant files moved to docs/)
-5G/
-
-# Keep directory structure
-!.gitkeep
-
-# ML
-__pycache__/
-venv/
-*.csv.gz
+.DS_Store

@@ -1,0 +1,55 @@
+{
+  "name": "testbed_live_congestion_predictor",
+  "purpose": "live demo and closed-loop control on the srsRAN testbed",
+  "input": {
+    "name": "kpm",
+    "shape": [
+      "batch",
+      10,
+      7
+    ],
+    "features_in_order": [
+      "cell_util",
+      "dl_cqi",
+      "ul_sinr",
+      "dl_mbps",
+      "ul_mbps",
+      "ul_error_pct",
+      "dl_buffer_bytes"
+    ],
+    "source": "gNB metrics log (Scheduler cell/UE lines), one row per report, oldest first, raw units",
+    "cell_util": "pdsch_rbs_per_slot * nof_dl_slots / 13000",
+    "dl_buffer_bytes": "UE dl_bs (k/M suffix expanded)"
+  },
+  "output": "p = probability of starvation onset 4 reports (1 s radio time) ahead",
+  "trained_on": "21 testbed runs, 3 collections (step, ramped 37.4, ramped 24 Mbps), label threshold 0.5",
+  "loro_eval": {
+    "pr_auc": 0.11619548501563116,
+    "base_rate": 0.018646935001015663,
+    "n_events": 158,
+    "at_threshold": {
+      "1pct": {
+        "events_caught": 0.3227848101265823,
+        "false_alarm_time": 0.009966890807932553,
+        "mean_lead_s": 1.196078431372549
+      },
+      "5pct": {
+        "events_caught": 0.4810126582278481,
+        "false_alarm_time": 0.04980032085196436,
+        "mean_lead_s": 1.243421052631579
+      },
+      "10pct": {
+        "events_caught": 0.6518987341772152,
+        "false_alarm_time": 0.09898624432535755,
+        "mean_lead_s": 1.2718446601941749
+      }
+    }
+  },
+  "alarm_thresholds_on_p": {
+    "1pct": 0.09944756811659587,
+    "5pct": 0.040911664946523416,
+    "10pct": 0.02763777036697831
+  },
+  "recommended_threshold": "5pct",
+  "onnx_max_diff": 0.001075761238173542
+}

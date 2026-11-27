@@ -1,0 +1,29 @@
+99a100,112
+> def make_onoff_schedule(cap, minutes, seed, on, off_pct, on_s, off_s):
+>     """ADDED 25 Nov (E2 experiment): intermittent VICTIM. ON on_s s at on% of capacity, OFF off_s s at off_pct %.
+>     Starts with OFF. Seeded (Random(20000 + seed)) so every controller of a seed sees the same victim demand."""
+>     rng = random.Random(20000 + seed)
+>     sched, t = [(10.0, off_pct / 100 * cap, off_pct / 100 * cap, "warmup")], 10.0
+>     while t < minutes * 60:
+>         d_off, d_on = rng.uniform(*off_s), rng.uniform(*on_s)
+>         r = rng.uniform(*on) / 100 * cap
+>         sched += [(d_off, off_pct / 100 * cap, off_pct / 100 * cap, "off"), (d_on, r, r, "on")]
+>         t += d_off + d_on
+>     return sched
+> 
+> 
+198c211
+<                 credit = min(credit + (now - last) * bps, bps * 0.01)   # at most 10 ms burst
+---
+>                 credit = min(credit + (now - last) * bps, max(bps * 0.01, PKT))   # at most 10 ms burst (FIX 25 Nov: >= 1 packet, else rates < 0.96 Mbit/s sent nothing)
+234a248,253
+>     op = sub.add_parser("onoff", help="ADDED 25 Nov: intermittent victim (ON/OFF)")
+>     op.add_argument("--dst", required=True); op.add_argument("--port", type=int, default=5201)
+>     op.add_argument("--cap", type=float, required=True); op.add_argument("--minutes", type=float, default=10)
+>     op.add_argument("--seed", type=int, default=1); op.add_argument("--on", type=float, nargs=2, default=[60, 90])
+>     op.add_argument("--off-pct", type=float, default=5); op.add_argument("--on-s", type=float, nargs=2, default=[20, 40])
+>     op.add_argument("--off-s", type=float, nargs=2, default=[10, 30]); op.add_argument("--out", required=True)
+259a279,281
+>     elif a.mode == "onoff":
+>         a.control = "none"
+>         send(a, make_onoff_schedule(a.cap, a.minutes, a.seed, a.on, a.off_pct, a.on_s, a.off_s), a.out)

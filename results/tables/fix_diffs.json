@@ -1,0 +1,182 @@
+[
+ {
+  "point": 1.9108090265159396,
+  "unpaired": [
+   0.10324545538762879,
+   4.301519308740859
+  ],
+  "paired": [
+   0.08732889194330341,
+   4.228863653915919
+  ],
+  "seeds": 6,
+  "a_higher": 4,
+  "ties": 0,
+  "table": "cross",
+  "A": "static16",
+  "B": "predictive",
+  "metric": "stall_pct"
+ },
+ {
+  "point": 2.060204953031597,
+  "unpaired": [
+   0.2709229705600516,
+   4.362861529966104
+  ],
+  "paired": [
+   0.35504750377785543,
+   4.328221885451035
+  ],
+  "seeds": 6,
+  "a_higher": 4,
+  "ties": 0,
+  "table": "cross",
+  "A": "static16",
+  "B": "hybrid",
+  "metric": "stall_pct"
+ },
+ {
+  "point": 12.498665812786848,
+  "unpaired": [
+   10.46012545991318,
+   14.53005101405638
+  ],
+  "paired": [
+   10.623600911148479,
+   14.421845135494745
+  ],
+  "seeds": 6,
+  "a_higher": 6,
+  "ties": 0,
+  "table": "cross",
+  "A": "reactive",
+  "B": "predictive",
+  "metric": "stall_pct"
+ },
+ {
+  "point": 4.109784261357956,
+  "unpaired": [
+   2.9298446411345513,
+   5.3063491507869465
+  ],
+  "paired": [
+   3.137105009082243,
+   5.206664860128804
+  ],
+  "seeds": 6,
+  "a_higher": 6,
+  "ties": 0,
+  "table": "cross",
+  "A": "bufrule",
+  "B": "predictive",
+  "metric": "stall_pct"
+ },
+ {
+  "point": -1.3116834824296113,
+  "unpaired": [
+   -1.8523619703150669,
+   -0.7492922070612186
+  ],
+  "paired": [
+   -1.6748806563670833,
+   -0.9439104486840761
+  ],
+  "seeds": 6,
+  "a_higher": 0,
+  "ties": 0,
+  "table": "cross",
+  "A": "predictive",
+  "B": "static16",
+  "metric": "goodput_mbps"
+ },
+ {
+  "point": 10.850534014041123,
+  "unpaired": [
+   7.541413299219635,
+   14.42554487573646
+  ],
+  "paired": [
+   7.539229659994794,
+   14.319757467926669
+  ],
+  "seeds": 2,
+  "a_higher": 2,
+  "ties": 0,
+  "table": "steady",
+  "A": "reactive",
+  "B": "predictive",
+  "metric": "stall_pct"
+ },
+ {
+  "point": 3.1204735262158456,
+  "unpaired": [
+   2.0296306195353973,
+   4.375673392177642
+  ],
+  "paired": [
+   2.0308692120227456,
+   4.416039235024897
+  ],
+  "seeds": 4,
+  "a_higher": 4,
+  "ties": 0,
+  "table": "steady",
+  "A": "bufrule",
+  "B": "predictive",
+  "metric": "stall_pct"
+ },
+ {
+  "point": 1.1157529116383587,
+  "unpaired": [
+   -0.7419335167935329,
+   2.934575634885048
+  ],
+  "paired": [
+   -4.268815758010521,
+   2.1747038693871183
+  ],
+  "seeds": 2,
+  "a_higher": 0,
+  "ties": 0,
+  "table": "e2",
+  "A": "reactive",
+  "B": "predictive",
+  "metric": "starved_pct"
+ },
+ {
+  "point": 3.0920098227196675,
+  "unpaired": [
+   2.2003629898388795,
+   3.959215696289943
+  ],
+  "paired": [
+   2.2936316128724585,
+   3.911980440097799
+  ],
+  "seeds": 2,
+  "a_higher": 2,
+  "ties": 0,
+  "table": "e2",
+  "A": "reactive",
+  "B": "hybrid",
+  "metric": "starved_pct"
+ },
+ {
+  "point": 1.9762569110813086,
+  "unpaired": [
+   0.5490763674567918,
+   3.647746623471005
+  ],
+  "paired": [
+   0.6349392499690238,
+   3.7380443514288806
+  ],
+  "seeds": 5,
+  "a_higher": 4,
+  "ties": 1,
+  "table": "e2",
+  "A": "predictive",
+  "B": "hybrid",
+  "metric": "starved_pct"
+ }
+]

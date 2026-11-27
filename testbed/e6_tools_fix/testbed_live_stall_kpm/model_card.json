@@ -1,0 +1,54 @@
+{
+  "name": "testbed_live_congestion_predictor",
+  "purpose": "live demo and closed-loop control on the srsRAN testbed",
+  "input": {
+    "name": "kpm",
+    "shape": [
+      "batch",
+      10,
+      6
+    ],
+    "features_in_order": [
+      "cell_util",
+      "dl_cqi",
+      "ul_sinr",
+      "dl_mbps",
+      "ul_mbps",
+      "ul_error_pct"
+    ],
+    "source": "gNB metrics log (Scheduler cell/UE lines), one row per report, oldest first, raw units",
+    "cell_util": "pdsch_rbs_per_slot * nof_dl_slots / 13000",
+    "dl_buffer_bytes": "UE dl_bs (k/M suffix expanded)"
+  },
+  "output": "p = probability that a STALL (packet delay > 200 ms) starts 4 reports (1 s radio time) ahead",
+  "trained_on": "21 testbed runs, 3 collections (step, ramped 37.4, ramped 24 Mbps), target: stall",
+  "loro_eval": {
+    "pr_auc": 0.39567922488593615,
+    "base_rate": 0.014068150892853737,
+    "n_events": 110,
+    "at_threshold": {
+      "1pct": {
+        "events_caught": 0.8727272727272727,
+        "false_alarm_time": 0.00986072989732642,
+        "mean_lead_s": 1.2109375
+      },
+      "5pct": {
+        "events_caught": 0.9363636363636364,
+        "false_alarm_time": 0.049608620514384465,
+        "mean_lead_s": 1.3470873786407767
+      },
+      "10pct": {
+        "events_caught": 0.9545454545454546,
+        "false_alarm_time": 0.09809901392701027,
+        "mean_lead_s": 1.3952380952380952
+      }
+    }
+  },
+  "alarm_thresholds_on_p": {
+    "1pct": 0.13124220119607885,
+    "5pct": 0.013900397251522893,
+    "10pct": 0.00744001476173536
+  },
+  "recommended_threshold": "5pct",
+  "onnx_max_diff": 0.028808680112483692
+}

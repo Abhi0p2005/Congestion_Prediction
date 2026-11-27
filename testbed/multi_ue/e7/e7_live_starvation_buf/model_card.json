@@ -1,0 +1,86 @@
+{
+ "name": "e7_live_starvation_buf",
+ "purpose": "live demo of per-UE starvation-onset prediction on the multi-UE srsRAN testbed (xapp_lite_multi.py)",
+ "input": {
+  "name": "kpm",
+  "shape": [
+   "batch",
+   10,
+   7
+  ],
+  "features_in_order": [
+   "cell_util",
+   "dl_cqi",
+   "ul_sinr",
+   "dl_mbps",
+   "ul_mbps",
+   "ul_error_pct",
+   "dl_buffer_bytes"
+  ],
+  "source": "gNB metrics log (Scheduler cell/UE lines), one row per report per UE, oldest first, raw units, NaN allowed",
+  "description": "6 standard KPMs + gNB DL buffer occupancy (from the gNB metrics; not a 3GPP KPM)",
+  "cell_util": "pdsch_rbs_per_slot * nof_dl_slots / 13000",
+  "dl_buffer_bytes": "UE dl_bs from the gNB Scheduler UE line (k/M suffix expanded); not a 3GPP KPM",
+  "units_note": "dl_mbps / ul_mbps are the gNB's own rates per RADIO second; trained at slow-down x3"
+ },
+ "output": "p = probability that this UE's starvation (delivered/offered < 0.5, 2-report hysteresis) starts 4 reports (1 s radio time) ahead",
+ "graph": "Cast float64 -> in-graph window features (70 raw + nanmean/nanstd/last/last-first per input) -> 3 HistGBT ensembles (seeds 0-2) averaged",
+ "trained_on": "all E7 windows: 10 runs x 3 UEs (1 victim + 2 aggressors), 24105 windows, 1109 onset windows",
+ "gbt": "HistGradientBoostingClassifier(learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=20, max_iter=300), no class weighting, no calibration",
+ "loro_eval": {
+  "pr_auc": 0.6237886023639008,
+  "pr_auc_ci95": [
+   0.5271867692376707,
+   0.7167013393852395
+  ],
+  "base_rate": 0.046007052478738854,
+  "n_events": 293,
+  "at_threshold": {
+   "1pct": {
+    "events_caught": 0.7474402730375427,
+    "false_alarm_time": 0.009958253609323361,
+    "mean_lead_s": 0.928082191780822,
+    "events": 293,
+    "victim_events_caught": 0.34523809523809523,
+    "aggressor_events_caught": 0.9712918660287081
+   },
+   "5pct": {
+    "events_caught": 0.863481228668942,
+    "false_alarm_time": 0.0499652113411028,
+    "mean_lead_s": 1.1828063241106719,
+    "events": 293,
+    "victim_events_caught": 0.5714285714285714,
+    "aggressor_events_caught": 0.9904306220095693
+   },
+   "10pct": {
+    "events_caught": 0.8771331058020477,
+    "false_alarm_time": 0.0999739085058271,
+    "mean_lead_s": 1.33852140077821,
+    "events": 293,
+    "victim_events_caught": 0.5714285714285714,
+    "aggressor_events_caught": 1.0
+   }
+  },
+  "source": "leave-one-run-out predictions in results/e7_window_predictions.csv.gz (3 seeds averaged)"
+ },
+ "alarm_thresholds_on_p": {
+  "1pct": 0.4731928222574849,
+  "5pct": 0.097365668377267,
+  "10pct": 0.0251507264945643
+ },
+ "recommended_threshold": "5pct",
+ "onnx_vs_sklearn": {
+  "share_windows_diff_gt_1e3": 0.0012445550715619166,
+  "share_windows_diff_gt_1e2": 0.0003318813524165111,
+  "median_abs_diff": 1.5565406565444875e-08,
+  "alarm_decision_flips_vs_sklearn": {
+   "1pct": 0,
+   "5pct": 0,
+   "10pct": 1
+  },
+  "windows": 24105
+ },
+ "onnx_max_diff": 0.02395074625042877,
+ "onnx_max_diff_nan_windows": 8.299263318245487e-09,
+ "note": "Thresholds come from the LORO predictions (models that did not see the test run); the exported model is trained on all runs, so its scores on E7 itself are optimistic."
+}
